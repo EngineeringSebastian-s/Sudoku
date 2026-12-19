@@ -8,16 +8,17 @@ import java.util.List;
 
 /**
  * Implementación del servicio de Sudoku que provee la lógica principal para:
+ *
  * <ul>
- *   <li>Calcular las dimensiones de los segmentos de un tablero (r × c).</li>
- *   <li>Generar un tablero vacío de tamaño N×N.</li>
- *   <li>Generar un tablero resuelto mediante backtracking.</li>
- *   <li>Validar si un número puede insertarse en una celda.</li>
+ *   <li>Calcular las dimensiones de los segmentos de un tablero (r × c).
+ *   <li>Generar un tablero vacío de tamaño N×N.
+ *   <li>Generar un tablero resuelto mediante backtracking.
+ *   <li>Validar si un número puede insertarse en una celda.
  * </ul>
  *
- * <p>Esta implementación utiliza un algoritmo clásico de <b>backtracking</b>
- * para resolver el tablero, asegurando que todas las reglas del Sudoku se cumplan:
- * no se repiten números en filas, columnas ni segmentos.</p>
+ * <p>Esta implementación utiliza un algoritmo clásico de <b>backtracking</b> para resolver el
+ * tablero, asegurando que todas las reglas del Sudoku se cumplan: no se repiten números en filas,
+ * columnas ni segmentos.
  */
 public class SudokuService extends UnicastRemoteObject implements ISudokuService {
 
@@ -28,8 +29,8 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     /**
      * Calcula las dimensiones de los segmentos (r, c) de un tablero de Sudoku de tamaño N×N.
      *
-     * <p>Si N es un cuadrado perfecto, se retorna {√N, √N}.
-     * En caso contrario, se busca el divisor más grande posible de N para formar un rectángulo válido.</p>
+     * <p>Si N es un cuadrado perfecto, se retorna {√N, √N}. En caso contrario, se busca el divisor
+     * más grande posible de N para formar un rectángulo válido.
      *
      * @param n Tamaño del tablero (N×N).
      * @return Un arreglo {r, c} con las dimensiones del segmento.
@@ -38,19 +39,19 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     public int[] calculateSegmentRC(int n) throws RemoteException {
         int root = (int) Math.floor(Math.sqrt(n));
         if (root * root == n) {
-            return new int[]{root, root};
+            return new int[] {root, root};
         }
         for (int d = root; d >= 2; d--) {
             if (n % d == 0) {
-                return new int[]{d, n / d};
+                return new int[] {d, n / d};
             }
         }
-        return new int[]{1, n}; // fallback
+        return new int[] {1, n}; // fallback
     }
 
     /**
-     * Genera un tablero vacío de Sudoku representado como una matriz de Strings.
-     * Cada celda se inicializa con el valor "-".
+     * Genera un tablero vacío de Sudoku representado como una matriz de Strings. Cada celda se
+     * inicializa con el valor "-".
      *
      * @param n Tamaño del tablero (N×N).
      * @return Matriz {@code String[][]} con todas las celdas vacías.
@@ -69,22 +70,28 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     /**
      * Genera un tablero completamente resuelto de Sudoku mediante backtracking.
      *
-     * <p>El tablero resultante respeta las reglas del Sudoku:
-     * no hay repetición de números en filas, columnas ni segmentos.</p>
+     * <p>El tablero resultante respeta las reglas del Sudoku: no hay repetición de números en
+     * filas, columnas ni segmentos.
      *
      * @param n Tamaño del tablero (N×N).
      * @param r Número de filas en cada segmento (debe cumplirse {@code r × c = n}).
      * @param c Número de columnas en cada segmento (debe cumplirse {@code r × c = n}).
      * @return Una matriz {@code String[][]} representando un tablero resuelto.
      * @throws IllegalArgumentException Si {@code r × c ≠ n}.
-     * @throws RuntimeException         Si no se pudo generar una solución válida.
+     * @throws RuntimeException Si no se pudo generar una solución válida.
      */
     @Override
-    public String[][] generateSolvedBoard(int n, int r, int c) throws RemoteException, IllegalArgumentException {
+    public String[][] generateSolvedBoard(int n, int r, int c)
+            throws RemoteException, IllegalArgumentException {
         if (r * c != n) {
             throw new IllegalArgumentException(
-                    "Dimensiones inválidas: r * c debe ser igual a n (" + r + " * " + c + " != " + n + ")"
-            );
+                    "Dimensiones inválidas: r * c debe ser igual a n ("
+                            + r
+                            + " * "
+                            + c
+                            + " != "
+                            + n
+                            + ")");
         }
 
         int[][] board = new int[n][n];
@@ -108,13 +115,13 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     }
 
     /**
-     * Algoritmo de backtracking para llenar un tablero de Sudoku.
-     * Intenta colocar números válidos en las celdas vacías de forma recursiva.
+     * Algoritmo de backtracking para llenar un tablero de Sudoku. Intenta colocar números válidos
+     * en las celdas vacías de forma recursiva.
      *
      * @param board Tablero actual en construcción.
-     * @param n     Tamaño del tablero.
-     * @param r     Número de filas en cada segmento.
-     * @param c     Número de columnas en cada segmento.
+     * @param n Tamaño del tablero.
+     * @param r Número de filas en cada segmento.
+     * @param c Número de columnas en cada segmento.
      * @return true si el tablero pudo resolverse completamente, false en caso contrario.
      */
     private boolean solveBoard(int[][] board, int n, int r, int c) {
@@ -141,8 +148,8 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     }
 
     /**
-     * Genera una lista de números del 1 al N en orden aleatorio.
-     * Esto garantiza variación en las soluciones generadas por backtracking.
+     * Genera una lista de números del 1 al N en orden aleatorio. Esto garantiza variación en las
+     * soluciones generadas por backtracking.
      *
      * @param n Tamaño máximo de los números.
      * @return Lista mezclada de enteros entre 1 y n.
@@ -157,15 +164,15 @@ public class SudokuService extends UnicastRemoteObject implements ISudokuService
     }
 
     /**
-     * Verifica si un número puede insertarse en una celda dada sin violar
-     * las reglas del Sudoku (filas, columnas y segmentos).
+     * Verifica si un número puede insertarse en una celda dada sin violar las reglas del Sudoku
+     * (filas, columnas y segmentos).
      *
      * @param board Tablero actual de Sudoku.
-     * @param row   Fila de la celda (0-indexado).
-     * @param col   Columna de la celda (0-indexado).
-     * @param num   Número a insertar (1..N).
-     * @param r     Número de filas en cada segmento.
-     * @param c     Número de columnas en cada segmento.
+     * @param row Fila de la celda (0-indexado).
+     * @param col Columna de la celda (0-indexado).
+     * @param num Número a insertar (1..N).
+     * @param r Número de filas en cada segmento.
+     * @param c Número de columnas en cada segmento.
      * @return true si el número puede insertarse, false en caso contrario.
      */
     private boolean canInsert(int[][] board, int row, int col, int num, int r, int c) {

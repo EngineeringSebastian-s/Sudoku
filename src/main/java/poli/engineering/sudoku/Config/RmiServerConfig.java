@@ -2,6 +2,7 @@ package poli.engineering.sudoku.Config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import poli.engineering.sudoku.Service.ISudokuService;
 import poli.engineering.sudoku.Service.SudokuService;
 
